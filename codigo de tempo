@@ -1,0 +1,26 @@
+<div id="objetivo1" class="contador"></div>
+<div id="objetivo2" class="contador"></div>
+function calculaTempo(tempoObjetivo) {
+  let tempoAtual = new Date();
+  let tempoFinal = tempoObjetivo - tempoAtual;
+
+  let segundos = Math.floor(tempoFinal / 1000);
+  let minutos = Math.floor(segundos / 60);
+  let horas = Math.floor(minutos / 60);
+  let dias = Math.floor(horas / 24);
+
+  segundos %= 60;
+  minutos %= 60;
+  horas %= 24;
+
+  return dias + " dias " + horas + " horas " + minutos + " minutos " + segundos + " segundos";
+}
+let tempoObjetivo1 = new Date("2026-06-01T00:00:00"); // Objetivo 1
+let tempoObjetivo2 = new Date("2026-07-15T12:00:00"); // Objetivo 2
+function atualizarContadores() {
+  document.getElementById("objetivo1").textContent = calculaTempo(tempoObjetivo1);
+  document.getElementById("objetivo2").textContent = calculaTempo(tempoObjetivo2);
+}
+
+// Atualiza a cada segundo
+setInterval(atualizarContadores, 1000);
